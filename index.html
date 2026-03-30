@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>66-Day Habit</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <h1>66-Day Habit</h1>
+        <p id="todayLabel"></p>
+      </div>
+      <div class="stats-pill">
+        <div class="stat">
+          <div class="val" id="sTot">0</div>
+          <div class="lbl">In Progress</div>
+        </div>
+        <div class="stat">
+          <div class="val" id="sToday">0</div>
+          <div class="lbl">Completed Today</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('active')" id="tab-active">
+        In Progress <span class="tab-badge" id="badge-active">0</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('completed')" id="tab-completed">
+        🏆 Completed <span class="tab-badge" id="badge-completed">0</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('deleted')" id="tab-deleted">
+        🗑 Deleted <span class="tab-badge" id="badge-deleted">0</span>
+      </button>
+    </div>
+
+    <div id="view-active">
+      <div class="add-row">
+        <div class="emoji-wrap">
+          <button class="emoji-btn" id="eBtn" onclick="togglePicker(event)">🌱</button>
+          <div class="emoji-palette" id="ePal" style="display:none"></div>
+        </div>
+        <input
+          class="text-input"
+          id="nameIn"
+          placeholder="New habit name…"
+          maxlength="40"
+          onkeydown="if(event.key==='Enter') addHabit()"
+        >
+        <button class="add-btn" onclick="addHabit()">Add</button>
+      </div>
+
+      <div class="section-label">In Progress</div>
+      <div class="habits" id="hList"></div>
+
+      <div class="empty" id="emptyActive" style="display:none">
+        <div class="empty-num">66</div>
+        <p>Add a habit and complete 66 days</p>
+      </div>
+    </div>
+
+    <div id="view-completed" style="display:none">
+      <div class="section-header">
+        <div class="section-label" style="margin-bottom:0">🏆 66 Days Completed</div>
+        <button class="clear-all-btn" onclick="clearAll('completed')">Delete All</button>
+      </div>
+      <div class="habits" id="cList"></div>
+      <div class="empty" id="emptyCompleted" style="display:none">
+        <div class="empty-num">🏆</div>
+        <p>No completed habits yet<br>Reach 66 days!</p>
+      </div>
+    </div>
+
+    <div id="view-deleted" style="display:none">
+      <div class="section-header">
+        <div class="section-label" style="margin-bottom:0">🗑 Deleted Habits</div>
+        <button class="clear-all-btn" onclick="clearAll('deleted')">Delete All</button>
+      </div>
+      <div class="habits" id="dList"></div>
+      <div class="empty" id="emptyDeleted" style="display:none">
+        <div class="empty-num">66</div>
+        <p>No deleted habits</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</body>
+</html>
